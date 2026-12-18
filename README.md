@@ -1,4 +1,4 @@
-# MemForge 🧠⚙️
+# MemForge
 
 ### Messing around with reinforcement learning for SRAM design.
 
