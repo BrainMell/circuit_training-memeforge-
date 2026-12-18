@@ -1,61 +1,57 @@
 # MemForge 🧠⚙️
 
-### Trying to use reinforcement learning to make memory chip design less of a manual process.
+### Messing around with reinforcement learning for SRAM design.
 
-So basically, I've been interested in AlphaChip for a while now, specifically how Google used reinforcement learning to approach chip floorplanning. And I've been thinking about how I could take that general idea and apply it to memory design, particularly SRAM.
+So I've been looking into AlphaChip and how Google used reinforcement learning for chip floorplanning. It's a pretty interesting approach, and I started wondering how much of that idea I could use for memory design, especially SRAM.
 
-The idea isn't to just recreate AlphaChip or make another PCB layout tool. I want to explore whether I can use similar ML techniques to optimise how SRAM components are arranged, while taking into consideration the actual physical constraints that come with memory design.
+I'm not trying to make another AlphaChip clone or a PCB layout tool. I want to see if I can get an ML model to help figure out better ways to arrange SRAM components, while still dealing with the physical constraints that come with actually designing a chip.
 
-## What am I actually trying to build?
+## So what's the plan?
 
-Something along these lines:
+Roughly something like this:
 
 ```mermaid
 flowchart TD
     A[SRAM Specifications] --> B[Generate a Design]
     B --> C[Placement Environment]
     C --> D[RL / ML Model]
-    D --> E[Optimised Placement]
-    E --> F[Run Evaluation]
-    F --> G[Results + Feedback]
-    G -->|Improve and repeat| D
+    D --> E[New Placement]
+    E --> F[Evaluate the Result]
+    F --> G[Feedback]
+    G -->|Try again| D
 ```
 
-The model shouldn't just produce an arrangement and call it a day. I want to be able to evaluate the result, measure how good or bad it is, and use that information to improve subsequent attempts.
+The important part is the feedback loop. I don't want the model to just spit out a placement and call it a day. I want to run it through an evaluation, see where it did well or messed up, then use that to improve the next attempt.
 
-## Why SRAM?
+## Why SRAM though?
 
-Because memory design has its own set of interesting constraints. You're dealing with things like area, timing, connectivity and the physical arrangement of components.
+Memory design has a lot going on under the hood. Where things are placed matters, and there are constraints around area, timing and connectivity that you can't just ignore.
 
-I want to see how much of this process can be optimised through ML instead of relying entirely on conventional approaches.
+I want to see how well ML can handle some of that, and whether it can find placements that are actually better than the usual methods. I'd also like to try different SRAM configurations and see if anything I train can work across more than one setup.
 
-And eventually, I'd like to experiment with different memory configurations and see how well the models generalise between them.
+## Things I want to try
 
-## What I want to experiment with
+- First, get a conventional placement approach working so I have something to compare against.
+- Try training an RL model specifically for SRAM placement.
+- See whether parts of AlphaChip, including its existing training setup or checkpoints, are useful here.
+- Try different optimisation approaches and compare the results.
+- Find out what works, what doesn't, and why.
 
-- Using conventional placement methods as a baseline.
-- Training an RL model for SRAM-specific placement.
-- Investigating whether AlphaChip's existing approach or pretrained models can be adapted to this problem.
-- Comparing different placements using actual physical design metrics.
-- Experimenting with different optimisation strategies and seeing what actually produces better results.
-
-## What I'll be measuring
+Some of the things I'll be looking at:
 
 - Wirelength
 - Area utilisation
 - Placement density
 - Routing congestion
-- Timing-related constraints
-- Placement legality
+- Timing
+- Whether the placement is actually legal
 
-## The general idea
+## Where I'm at right now
 
-I don't necessarily expect the first approach to work. There's a lot to figure out, especially how to represent SRAM designs in a way that an ML model can actually work with.
+The repo is currently based on Google's AlphaChip / Circuit Training codebase. I'm starting from there and figuring out which parts I can reuse, which ones need changing, and what I'll have to build myself for SRAM.
 
-The point is to experiment, establish baselines, compare approaches and hopefully end up with something that produces measurable improvements.
+There are still quite a few things I need to figure out, especially how to represent the SRAM design and connect it to the placement and evaluation side of things.
 
-## Current state
+Anyway, that's the idea. I'll be experimenting with it as I go, so expect things to change.
 
-This repository is based on Google's AlphaChip / Circuit Training codebase. I'm using it as a starting point while I investigate what can be reused, what needs to be modified and what needs to be built specifically for SRAM.
-
-**Very much a work in progress.**
+**Work in progress.**
