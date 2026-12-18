@@ -6,7 +6,7 @@ So I've been looking into AlphaChip and how Google used reinforcement learning f
 
 I'm not trying to make another AlphaChip clone or a PCB layout tool. I want to see if I can get an ML model to help figure out better ways to arrange SRAM components, while still dealing with the physical constraints that come with actually designing a chip.
 
-## So what's the plan?
+## What am I actually trying to build?
 
 Roughly something like this:
 
@@ -23,13 +23,13 @@ flowchart TD
 
 The important part is the feedback loop. I don't want the model to just spit out a placement and call it a day. I want to run it through an evaluation, see where it did well or messed up, then use that to improve the next attempt.
 
-## Why SRAM though?
+## Why SRAM?
 
 Memory design has a lot going on under the hood. Where things are placed matters, and there are constraints around area, timing and connectivity that you can't just ignore.
 
 I want to see how well ML can handle some of that, and whether it can find placements that are actually better than the usual methods. I'd also like to try different SRAM configurations and see if anything I train can work across more than one setup.
 
-## Things I want to try
+## What I want to experiment with
 
 - First, get a conventional placement approach working so I have something to compare against.
 - Try training an RL model specifically for SRAM placement.
@@ -46,7 +46,7 @@ Some of the things I'll be looking at:
 - Timing
 - Whether the placement is actually legal
 
-## Where I'm at right now
+## Current state
 
 The repo is currently based on Google's AlphaChip / Circuit Training codebase. I'm starting from there and figuring out which parts I can reuse, which ones need changing, and what I'll have to build myself for SRAM.
 
